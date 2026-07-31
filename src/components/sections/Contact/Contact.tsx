@@ -101,9 +101,6 @@ export function Contact() {
             <Button href={whatsappUrl} size="lg" iconStart="whatsapp">
               Escribir por WhatsApp
             </Button>
-            <Button href={mailtoUrl} size="lg" variant="secondary" iconStart="mail">
-              Enviar un correo
-            </Button>
           </div>
 
           <p className={styles.responseTime}>
