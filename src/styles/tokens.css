@@ -1,0 +1,174 @@
+/* ============================================================
+   Devs MRS · Tokens del sistema de diseño
+   Único punto de verdad para color, tipografía, espacio y ritmo.
+   Los componentes SOLO deben consumir variables de este archivo.
+   ============================================================ */
+
+:root {
+  /* ── Colores de marca (constantes en ambos temas) ───────── */
+  --brand-teal: #12d0b4;
+  --brand-teal-deep: #07a68d;
+  --brand-indigo: #6b78ff;
+  --brand-violet: #a86bff;
+  --brand-amber: #ffb454;
+
+  --gradient-brand: linear-gradient(
+    118deg,
+    var(--brand-teal) 0%,
+    var(--brand-indigo) 58%,
+    var(--brand-violet) 100%
+  );
+  --gradient-brand-soft: linear-gradient(
+    118deg,
+    color-mix(in oklab, var(--brand-teal) 22%, transparent) 0%,
+    color-mix(in oklab, var(--brand-indigo) 22%, transparent) 58%,
+    color-mix(in oklab, var(--brand-violet) 22%, transparent) 100%
+  );
+
+  /* ── Tipografía ─────────────────────────────────────────── */
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Escala fluida: se adapta al ancho del viewport sin media queries */
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 0.4vw + 1.03rem, 1.25rem);
+  --fs-xl: clamp(1.3rem, 0.9vw + 1.1rem, 1.6rem);
+  --fs-2xl: clamp(1.7rem, 2vw + 1.1rem, 2.35rem);
+  --fs-3xl: clamp(2.1rem, 3.4vw + 1rem, 3.3rem);
+  --fs-4xl: clamp(2.5rem, 4.6vw + 0.8rem, 4.15rem);
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-normal: 1.55;
+  --lh-relaxed: 1.7;
+
+  --tracking-tight: -0.022em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --tracking-widest: 0.16em;
+
+  /* ── Espaciado (base 4px) ───────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  --container-max: 76rem;
+  --container-narrow: 46rem;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --section-py: clamp(4.5rem, 9vw, 8.5rem);
+  --header-h: 4.5rem;
+
+  /* ── Radios ─────────────────────────────────────────────── */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* ── Movimiento ─────────────────────────────────────────── */
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+  --dur-slow: 620ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --z-base: 1;
+  --z-sticky: 50;
+  --z-fab: 60;
+  --z-header: 70;
+  --z-overlay: 80;
+}
+
+/* ============================================================
+   Tema oscuro (predeterminado)
+   ============================================================ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-page: #07090d;
+  --surface-1: #0d1117;
+  --surface-2: #141a23;
+  --surface-3: #1b2330;
+  --surface-glass: rgb(255 255 255 / 0.038);
+  --surface-glass-strong: rgb(255 255 255 / 0.07);
+
+  --border-subtle: rgb(255 255 255 / 0.07);
+  --border: rgb(255 255 255 / 0.11);
+  --border-strong: rgb(255 255 255 / 0.2);
+
+  --text-strong: #f4f7fb;
+  --text: #ccd4e0;
+  --text-muted: #8a97a9;
+  /* Elegido para superar 4.5:1 sobre --surface-page (AA en texto pequeño) */
+  --text-faint: #7a8798;
+  --text-on-accent: #04140f;
+
+  --accent: var(--brand-teal);
+  --accent-hover: #3ce0c6;
+  --accent-quiet: color-mix(in oklab, var(--brand-teal) 16%, transparent);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.85);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent),
+    0 18px 60px -22px color-mix(in oklab, var(--accent) 40%, transparent);
+
+  --grid-line: rgb(255 255 255 / 0.032);
+  --aurora-opacity: 0.5;
+  --noise-opacity: 0.035;
+}
+
+/* ============================================================
+   Tema claro
+   ============================================================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-page: #f7f8fa;
+  --surface-1: #ffffff;
+  --surface-2: #f1f3f7;
+  --surface-3: #e7eaf0;
+  --surface-glass: rgb(12 17 23 / 0.028);
+  --surface-glass-strong: rgb(12 17 23 / 0.05);
+
+  --border-subtle: rgb(12 17 23 / 0.07);
+  --border: rgb(12 17 23 / 0.11);
+  --border-strong: rgb(12 17 23 / 0.2);
+
+  --text-strong: #0b1017;
+  --text: #3c4553;
+  --text-muted: #667180;
+  --text-faint: #656f7e;
+  --text-on-accent: #ffffff;
+
+  --accent: var(--brand-teal-deep);
+  --accent-hover: #06907b;
+  --accent-quiet: color-mix(in oklab, var(--brand-teal-deep) 12%, transparent);
+
+  --shadow-sm: 0 1px 2px rgb(12 17 23 / 0.06);
+  --shadow-md: 0 12px 30px -14px rgb(12 17 23 / 0.18);
+  --shadow-lg: 0 30px 70px -32px rgb(12 17 23 / 0.26);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--accent) 26%, transparent),
+    0 18px 50px -24px color-mix(in oklab, var(--accent) 32%, transparent);
+
+  --grid-line: rgb(12 17 23 / 0.045);
+  --aurora-opacity: 0.34;
+  --noise-opacity: 0.02;
+}

@@ -1,0 +1,302 @@
+/* Registro del ángulo para poder animar el degradado cónico del borde */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.stage {
+  position: relative;
+  perspective: 1200px;
+}
+
+/* ── Panel principal: simula un tablero real ─────────────── */
+.panel {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--surface-1) 82%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lg);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+/* Reflejo que recorre el borde: el detalle que da vida al panel */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0%,
+    var(--brand-teal) 10%,
+    transparent 22%,
+    transparent 58%,
+    var(--brand-indigo) 70%,
+    transparent 82%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: rotate-border 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Barra superior del panel ────────────────────────────── */
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panelTitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.liveDot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  animation: blink 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ── Indicadores ─────────────────────────────────────────── */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+.kpi {
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+}
+
+.kpiLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.kpiValue {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+
+.kpiDelta {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--accent);
+}
+
+.kpiDeltaDown {
+  color: var(--brand-amber);
+}
+
+/* ── Gráfico ─────────────────────────────────────────────── */
+.chart {
+  width: 100%;
+  height: auto;
+}
+
+.gridLine {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.area {
+  opacity: 0;
+  animation: fade-area 1s var(--ease-out) 1.15s both;
+}
+
+@keyframes fade-area {
+  to {
+    opacity: 1;
+  }
+}
+
+.line {
+  fill: none;
+  stroke: url(#hero-line-gradient);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.8s var(--ease-out) 0.35s both;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.point {
+  fill: var(--surface-1);
+  stroke: var(--brand-teal);
+  stroke-width: 2;
+  opacity: 0;
+  animation: pop 380ms var(--ease-out) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Cadena de proceso al pie del panel ──────────────────── */
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.step {
+  flex: 1;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--surface-glass);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-align: center;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stepArrow {
+  flex: none;
+  color: var(--text-faint);
+}
+
+/* ── Tarjetas flotantes ──────────────────────────────────── */
+.float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--surface-2) 88%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+.floatTop {
+  top: -1.6rem;
+  right: -0.6rem;
+  animation-delay: 420ms;
+}
+
+.floatBottom {
+  bottom: -1.9rem;
+  left: -1rem;
+  animation-delay: 620ms;
+}
+
+.floatIcon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent-quiet);
+  color: var(--accent);
+}
+
+.floatLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.floatValue {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* En pantallas angostas las tarjetas flotantes estorban */
+@media (max-width: 30rem) {
+  .float {
+    display: none;
+  }
+}

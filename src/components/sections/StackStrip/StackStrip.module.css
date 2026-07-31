@@ -1,0 +1,114 @@
+.strip {
+  position: relative;
+  padding-block: var(--space-8);
+  border-block: 1px solid var(--border-subtle);
+  background: var(--surface-glass);
+}
+
+.label {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* Ventana con desvanecido en los bordes */
+.viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ── Bucle infinito ──────────────────────────────────────────
+   La pista contiene dos grupos idénticos separados por el mismo
+   hueco que separa los elementos. Desplazarla exactamente un
+   grupo + un hueco deja al segundo grupo en la posición que
+   ocupaba el primero, así que al reiniciarse la animación no hay
+   salto: la cinta nunca se queda vacía.
+
+   Ese desplazamiento equivale a la mitad de la pista más la mitad
+   del hueco central — de ahí el cálculo del keyframe.            */
+.track {
+  --marquee-gap: var(--space-3);
+
+  display: flex;
+  width: max-content;
+  gap: var(--marquee-gap);
+  /* La duración la fija el componente según cuántas tecnologías haya,
+     para que la velocidad no cambie al agregar o quitar elementos. */
+  animation: marquee var(--marquee-duration, 52s) linear infinite;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  gap: var(--marquee-gap);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - (var(--marquee-gap) / 2)));
+  }
+}
+
+/* Se detiene al pasar el cursor para poder leerla */
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--surface-1) 60%, transparent);
+  white-space: nowrap;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.item:hover {
+  border-color: var(--accent);
+}
+
+.itemLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.itemCategory {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-faint);
+}
+
+/* Sin movimiento: la lista se muestra completa y centrada */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    mask-image: none;
+  }
+
+  .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .groupClone {
+    display: none;
+  }
+}

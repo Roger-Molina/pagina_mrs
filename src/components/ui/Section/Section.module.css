@@ -1,0 +1,26 @@
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+  scroll-margin-top: var(--header-h);
+}
+
+/* Fondo alterno para separar visualmente secciones contiguas */
+.tinted {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--surface-glass) 18%,
+    var(--surface-glass) 82%,
+    transparent 100%
+  );
+}
+
+/* Línea divisoria superior que se desvanece a los extremos */
+.divided::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}

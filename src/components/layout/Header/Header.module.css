@@ -1,0 +1,172 @@
+.header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+/* Al desplazarse, el header se apoya en un vidrio esmerilado */
+.scrolled {
+  background: color-mix(in oklab, var(--surface-page) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom-color: var(--border-subtle);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* ── Navegación de escritorio ────────────────────────────── */
+.nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.navLink {
+  position: relative;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.navLink:hover {
+  color: var(--text-strong);
+  background: var(--surface-glass);
+}
+
+.navLinkActive {
+  color: var(--text-strong);
+}
+
+/* Punto indicador de la sección en pantalla */
+.navLinkActive::after {
+  content: "";
+  position: absolute;
+  bottom: 0.05rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.desktopCta {
+  display: none;
+}
+
+/* ── Botón del menú móvil ────────────────────────────────── */
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-glass);
+  color: var(--text-strong);
+}
+
+/* ── Panel móvil ─────────────────────────────────────────── */
+.panel {
+  position: fixed;
+  inset: var(--header-h) 0 auto 0;
+  z-index: var(--z-overlay);
+  padding: var(--space-6) var(--container-pad) var(--space-8);
+  background: color-mix(in oklab, var(--surface-page) 96%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: slide-down var(--dur-base) var(--ease-out);
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panelNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.panelLinkIndex {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-faint);
+}
+
+/* Fondo oscuro que cierra el menú al tocarlo */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-fab);
+  background: rgb(0 0 0 / 0.5);
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── A partir de tablet grande ───────────────────────────── */
+@media (min-width: 60rem) {
+  .nav,
+  .desktopCta {
+    display: flex;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}

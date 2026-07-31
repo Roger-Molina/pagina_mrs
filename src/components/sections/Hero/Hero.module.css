@@ -1,0 +1,104 @@
+.hero {
+  position: relative;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) clamp(3.5rem, 8vw, 6rem);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 5rem);
+  align-items: center;
+}
+
+/* ── Columna de texto ────────────────────────────────────── */
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: 34rem;
+}
+
+.title {
+  font-size: var(--fs-4xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* La palabra clave del mensaje, en el degradado de marca */
+.titleAccent {
+  position: relative;
+  background: var(--gradient-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+  line-height: var(--lh-relaxed);
+  max-width: 32rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Datos de confianza al pie del texto ─────────────────── */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--border-subtle);
+  width: 100%;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.factIcon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass);
+  color: var(--accent);
+}
+
+.factText {
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.factStrong {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.visual {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: 1.02fr 1fr;
+  }
+
+  .facts {
+    gap: var(--space-8);
+  }
+}

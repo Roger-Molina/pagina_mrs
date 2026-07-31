@@ -1,0 +1,168 @@
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  margin-top: var(--space-4);
+}
+
+/* ── Riel con progreso vinculado al scroll ───────────────── */
+.timeline {
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+.rail {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 1.05rem;
+  width: 2px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.railFill {
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-brand);
+  transform-origin: 50% 0;
+  transition: transform 120ms linear;
+}
+
+.step {
+  position: relative;
+  padding-bottom: var(--space-10);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* Nodo del paso sobre el riel */
+.node {
+  position: absolute;
+  top: 0.15rem;
+  left: -3.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-page);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* El paso se "activa" cuando el progreso del riel lo alcanza */
+.nodeReached {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-quiet);
+}
+
+.stepHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.stepTitle {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+
+.stepMeta {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-glass);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stepText {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-relaxed);
+  max-width: 34rem;
+}
+
+/* ── Tarjeta lateral de garantía ─────────────────────────── */
+.aside {
+  align-self: start;
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--surface-1) 62%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.asideIcon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--accent-quiet);
+  color: var(--accent);
+}
+
+.asideTitle {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.asideText {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.asideList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.asideItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--text);
+}
+
+.asideCheck {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--accent);
+}
+
+@media (min-width: 62rem) {
+  .layout {
+    grid-template-columns: 1.55fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-8));
+  }
+}

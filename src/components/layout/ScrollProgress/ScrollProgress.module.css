@@ -1,0 +1,16 @@
+.track {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: calc(var(--z-header) + 1);
+  height: 2px;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  background: var(--gradient-brand);
+  transform-origin: 0 50%;
+  /* La escala la controla React; la transición suaviza el movimiento */
+  transition: transform 90ms linear;
+}
