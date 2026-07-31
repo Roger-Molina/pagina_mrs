@@ -79,14 +79,9 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={site.contact.linkedin}
-                    className={styles.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="linkedin" size={15} />
-                    LinkedIn
+                  <a href="#contacto" className={styles.link}>
+                    <Icon name="pin" size={15} />
+                    {site.location}
                   </a>
                 </li>
               </ul>

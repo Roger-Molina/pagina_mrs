@@ -96,9 +96,8 @@
 }
 
 /* ============================================================
-   Tema oscuro (predeterminado)
+   Tema oscuro (alternativo, se activa con el interruptor)
    ============================================================ */
-:root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
@@ -136,8 +135,11 @@
 }
 
 /* ============================================================
-   Tema claro
+   Tema claro (predeterminado)
+   El selector desnudo :root garantiza que sea el que se aplique
+   antes de que corra el JavaScript, sin parpadeo de tema.
    ============================================================ */
+:root,
 :root[data-theme="light"] {
   color-scheme: light;
 

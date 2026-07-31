@@ -7,8 +7,9 @@ const STORAGE_KEY = "devsmrs-theme";
 function getInitialTheme(): Theme {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === "dark" || stored === "light") return stored;
-  // Sin preferencia guardada: respeta la del sistema, con oscuro por defecto.
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  // El tema claro es el de la marca: se usa por defecto aunque el
+  // sistema esté en oscuro. El visitante puede cambiarlo y se recuerda.
+  return "light";
 }
 
 /** Tema claro/oscuro persistido en el navegador y aplicado al <html>. */

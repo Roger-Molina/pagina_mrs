@@ -3,9 +3,9 @@ import { Section } from "../../ui/Section/Section";
 import { headingId } from "../../../lib/ids";
 import { SectionHeading } from "../../ui/SectionHeading/SectionHeading";
 import { Reveal } from "../../ui/Reveal/Reveal";
+import { Button } from "../../ui/Button/Button";
 import { Icon } from "../../icons";
 import type { IconName } from "../../icons";
-import { ContactForm } from "./ContactForm";
 import { mailtoUrl, site, whatsappUrl } from "../../../data/site";
 import styles from "./Contact.module.css";
 
@@ -13,7 +13,8 @@ interface Channel {
   icon: IconName;
   label: string;
   value: string;
-  href: string;
+  /** Sin href, la tarjeta es informativa y no reacciona al cursor. */
+  href?: string;
   external?: boolean;
 }
 
@@ -32,11 +33,9 @@ const channels: Channel[] = [
     href: mailtoUrl,
   },
   {
-    icon: "linkedin",
-    label: "LinkedIn",
-    value: "Devs MRS",
-    href: site.contact.linkedin,
-    external: true,
+    icon: "pin",
+    label: "Ubicación",
+    value: site.location,
   },
 ];
 
@@ -47,59 +46,71 @@ export function Contact() {
         <Reveal>
           <SectionHeading
             id={headingId("contacto")}
+            centered
             eyebrow="Contacto"
             title="Conversemos sobre sus datos"
             description="La primera conversación no cuesta nada y suele aclarar bastante. Cuéntenos qué necesita y le decimos con franqueza si podemos ayudarle."
           />
         </Reveal>
 
-        <div className={styles.layout}>
-          <Reveal delay={80} className={styles.aside}>
-            <div className={styles.channels}>
-              {channels.map((channel) => (
-                <a
-                  key={channel.label}
-                  href={channel.href}
-                  className={styles.channel}
-                  {...(channel.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : null)}
-                >
-                  <span className={styles.channelIcon}>
-                    <Icon name={channel.icon} size={19} />
-                  </span>
-                  <span>
-                    <span className={styles.channelLabel}>{channel.label}</span>
-                    <span className={styles.channelValue}>{channel.value}</span>
-                  </span>
-                  <Icon name="arrowUpRight" size={16} className={styles.channelArrow} />
-                </a>
-              ))}
-
-              <div className={styles.channel}>
+        <ul className={styles.channels}>
+          {channels.map((channel, index) => {
+            const content = (
+              <>
                 <span className={styles.channelIcon}>
-                  <Icon name="pin" size={19} />
+                  <Icon name={channel.icon} size={21} />
                 </span>
                 <span>
-                  <span className={styles.channelLabel}>Ubicación</span>
-                  <span className={styles.channelValue}>{site.location}</span>
+                  <span className={styles.channelLabel}>{channel.label}</span>
+                  <span className={styles.channelValue}>{channel.value}</span>
                 </span>
-              </div>
-            </div>
+                {channel.href ? (
+                  <Icon name="arrowUpRight" size={16} className={styles.channelArrow} />
+                ) : null}
+              </>
+            );
 
-            <p className={styles.responseTime}>
-              <Icon name="clock" size={16} className={styles.responseIcon} />
-              <span>
-                Respondemos dentro del siguiente día hábil. {site.coverage} y trabajamos también
-                de forma remota.
-              </span>
-            </p>
-          </Reveal>
+            return (
+              <Reveal key={channel.label} as="li" delay={index * 80}>
+                {channel.href ? (
+                  <a
+                    href={channel.href}
+                    className={styles.channel}
+                    {...(channel.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : null)}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className={styles.channel}>{content}</div>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
 
-          <Reveal delay={140}>
-            <ContactForm />
-          </Reveal>
-        </div>
+        <Reveal delay={160} className={styles.cta}>
+          <h3 className={styles.ctaTitle}>Escríbanos y agendamos una llamada</h3>
+          <p className={styles.ctaText}>
+            Cuéntenos en una línea qué necesita resolver — reportería manual, un sistema a la
+            medida, un equipo de datos — y coordinamos una conversación sin compromiso.
+          </p>
+
+          <div className={styles.ctaActions}>
+            <Button href={whatsappUrl} size="lg" iconStart="whatsapp">
+              Escribir por WhatsApp
+            </Button>
+            <Button href={mailtoUrl} size="lg" variant="secondary" iconStart="mail">
+              Enviar un correo
+            </Button>
+          </div>
+
+          <p className={styles.responseTime}>
+            <Icon name="clock" size={14} className={styles.responseIcon} />
+            Respondemos dentro del siguiente día hábil
+          </p>
+        </Reveal>
       </Container>
     </Section>
   );

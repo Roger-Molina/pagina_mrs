@@ -1,49 +1,43 @@
-.layout {
-  display: grid;
-  gap: var(--space-10);
-  align-items: start;
-}
+/* Sin formulario, la sección se ordena en una sola columna centrada:
+   los canales directos son la única vía de contacto, así que ocupan
+   el lugar principal en lugar de quedar de acompañantes. */
 
-.aside {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-/* ── Canales de contacto directo ─────────────────────────── */
 .channels {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-12);
 }
 
 .channel {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--surface-glass);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--surface-1) 60%, transparent);
   transition:
     border-color var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out),
     background-color var(--dur-base) var(--ease-out);
 }
 
-.channel:hover {
-  transform: translateX(3px);
+/* Solo los canales enlazables reaccionan al cursor */
+a.channel:hover {
+  transform: translateY(-3px);
   border-color: var(--border-strong);
-  background: var(--surface-glass-strong);
+  background: color-mix(in oklab, var(--surface-1) 85%, transparent);
 }
 
 .channelIcon {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--accent-quiet);
   color: var(--accent);
 }
@@ -62,37 +56,91 @@
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-strong);
+  word-break: break-word;
 }
 
 .channelArrow {
   margin-left: auto;
   flex: none;
   color: var(--text-faint);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
 }
 
-/* ── Nota de tiempo de respuesta ─────────────────────────── */
-.responseTime {
+a.channel:hover .channelArrow {
+  transform: translate(2px, -2px);
+  color: var(--accent);
+}
+
+/* ── Llamado principal ───────────────────────────────────── */
+.cta {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-md);
-  font-size: var(--fs-xs);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding: clamp(var(--space-6), 5vw, var(--space-10)) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--surface-1) 70%, transparent);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.ctaTitle {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+
+.ctaText {
+  max-width: 34rem;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   line-height: var(--lh-relaxed);
 }
 
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.responseTime {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-faint);
+}
+
 .responseIcon {
   flex: none;
-  margin-top: 0.1rem;
   color: var(--accent);
 }
 
-@media (min-width: 62rem) {
-  .layout {
-    grid-template-columns: 1fr 1.1fr;
-    gap: var(--space-16);
-    margin-top: var(--space-12);
+@media (min-width: 46rem) {
+  .channels {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .channel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-right: var(--space-10);
+  }
+
+  /* En vertical la flecha estorba al centro: se ancla arriba a la derecha */
+  .channelArrow {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-5);
+    margin-left: 0;
   }
 }

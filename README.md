@@ -48,18 +48,16 @@ Todo el contenido editable vive en `src/data/`. **No hace falta tocar componente
    - `contact.email`: correo de contacto. Conviene migrarlo a un dominio propio cuando exista.
    - `contact.whatsapp`: número en formato internacional sin signos (ej. `50496009080`).
    - `contact.whatsappDisplay`: el mismo número, formateado para mostrar.
-   - `contact.linkedin`: URL de la página de la empresa (aún pendiente de crear).
-2. **Cargos del equipo** — `src/data/team.ts`. Los cargos actuales son una propuesta; ajústelos según el acuerdo de los socios. Si desean enlazar sus perfiles, complete el campo `linkedin`.
+2. **Cargos y perfiles del equipo** — `src/data/team.ts`. Los cargos actuales son una propuesta; ajústelos según el acuerdo de los socios. El campo `linkedin` apunta al perfil personal de cada socio; si algún día existe una página de empresa, conviene añadirla también al pie.
 3. **Servicios, proceso y ventajas** — `src/data/services.ts`, `process.ts`, `advantages.ts`.
 4. **Tecnologías de la cinta** — `src/data/stack.ts`.
 5. **SEO y vista previa al compartir** — `index.html`: título, descripción y datos estructurados.
 
-### Formulario de contacto
+### Contacto
 
-Un sitio estático no puede enviar correos por sí solo. Hay dos modos:
+La sección de contacto ofrece canales directos: WhatsApp, correo y ubicación. **No hay formulario**, por decisión del equipo.
 
-- **Sin configuración (modo actual):** al enviar, se abre el cliente de correo del visitante con el mensaje ya redactado hacia `contact.email`.
-- **Con servicio de formularios (recomendado):** cree un formulario en [Formspree](https://formspree.io), [Web3Forms](https://web3forms.com) o similar y pegue la URL del endpoint en `formEndpoint` de `src/data/site.ts`. El formulario enviará un `POST` con JSON y mostrará el mensaje de éxito sin salir del sitio.
+Si más adelante se quiere uno, un sitio estático no puede enviar correos por sí solo: hace falta un servicio externo como [Formspree](https://formspree.io) o [Web3Forms](https://web3forms.com), que reciba un `POST` desde el navegador y lo reenvíe al correo de la empresa.
 
 ### Publicación
 

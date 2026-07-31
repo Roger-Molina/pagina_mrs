@@ -13,6 +13,7 @@ export const team: TeamMember[] = [
     initials: "OS",
     role: "Gerente General",
     focus: "Estrategia de datos y dirección de proyectos",
+    linkedin: "https://www.linkedin.com/in/oscar-salinas-0a5b99239/",
   },
   {
     id: "roger-molina",
@@ -20,6 +21,7 @@ export const team: TeamMember[] = [
     initials: "RM",
     role: "Socio fundador",
     focus: "Desarrollo de software y automatización",
+    linkedin: "https://www.linkedin.com/in/roger-molina/",
   },
   {
     id: "mario-barahona",
@@ -27,6 +29,7 @@ export const team: TeamMember[] = [
     initials: "MB",
     role: "Socio fundador",
     focus: "Arquitectura de datos e inteligencia de negocios",
+    linkedin: "https://www.linkedin.com/in/mario-barahona-12b81898/",
   },
 ];
 

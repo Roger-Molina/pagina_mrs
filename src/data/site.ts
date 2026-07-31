@@ -19,16 +19,9 @@ export const site = {
     /** Formato internacional sin signos, para el enlace de wa.me */
     whatsapp: "50496009080",
     whatsappDisplay: "+504 9600-9080",
-    linkedin: "https://www.linkedin.com/company/devs-mrs",
   },
-
-  /**
-   * Endpoint del formulario de contacto (Formspree, Getform, Web3Forms…).
-   * Si queda vacío, el formulario abre el cliente de correo del visitante
-   * con el mensaje ya redactado. Ver README.
-   */
-  // Se declara como string para poder rellenarlo sin tocar los tipos.
-  formEndpoint: "" as string,
+  // Aún no existe página de empresa en LinkedIn: los perfiles
+  // individuales de los socios están en data/team.ts.
 } as const;
 
 export const navLinks: NavLink[] = [
